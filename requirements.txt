@@ -1,0 +1,14 @@
+PySide6
+PySide6_Addons
+PySide6_Essentials
+shiboken6
+PyInstaller
+requests
+firebase-admin
+#NodeGraphQt
+zstandard
+texture2ddecoder
+PyOpenGL
+numpy
+capstone
+pefile

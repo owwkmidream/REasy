@@ -1,0 +1,4 @@
+interface:
+  display_name: "REasy RSZ User"
+  short_description: "Inspect, patch, resolve enum names, add, delete, and rebuild REasy RSZ files"
+  default_prompt: "Use $reasy-rsz-user to inspect, patch, resolve human item names to enum values, add, or delete entries in a REasy .user/.pfb/.scn file with the right registry and the CLI workflow."

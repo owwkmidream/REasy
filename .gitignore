@@ -1,0 +1,53 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+**/node_modules/
+*$py.class
+settings.json
+.cache/
+myevn/
+.sonar/**
+tools/reasy_tex_gdeflate_helper/bin/
+tools/reasy_tex_gdeflate_helper/obj/
+
+# Distribution / packaging
+build/
+scn/
+dist/
+*.egg-info/
+*.spec
+/tests/personal
+backups/
+.clipboard
+src
+templates
+downloads
+projects
+Mods
+exports
+
+# VS Code settings (if you don't want to share them)
+.vscode/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+
+# Local Tests
+/tests/**
+!/tests/test_scn_parser.py
+!/tests/test_motbank_roundtrip.py
+!/tests/test_rsz_user_cli_query_resolution.py
+resources/i18n/REasy_zh-CN.qm
+secrets
+
+# Local RSZ scratch files / generated artifacts
+_*.json
+_*.user.*
+*.dump.json
+ingameshoprewardsettinguserdata.user.2
+gamestatsrankjudgesettinguserdata.user.2
+quest_main_001.user.2

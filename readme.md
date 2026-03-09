@@ -1,0 +1,201 @@
+# REasy Editor v0.6.7 ![GitHub all releases](https://img.shields.io/github/downloads/seifhassine/REasy/total)
+
+<p align="center">
+  <img src="resources/images/reasy_editor_logo.png" alt="REasy Editor Logo" style="max-width:300px;">
+</p>
+
+
+<br>
+
+**REasy Editor** is a quality-of-life toolkit for RE games that currently supports viewing and editing of some RE Engine files. It also includes miscellaneous tools to speed up your work. 
+Supports RSZ files (SCN, PFB, User) from all games, as well as UVAR, MSG, MOTBANK, MESH and CFIL files.
+
+REasy GUI is currently available in English and Chinese (limited) 
+
+
+<br>
+<br>
+
+<p align="center">
+   <img src="https://github.com/user-attachments/assets/64a84918-ad58-47ee-8186-e0e7a5a1ace0" alt="REasy Editor Logo" width=70%">
+</p>
+
+<p align="center">
+<img alt="image" src="https://github.com/user-attachments/assets/19ca472b-8578-495a-852e-a8ddc924b06c"  width=70%/>
+</p>
+
+<br>
+
+
+## Features
+
+<br>
+<div align="center">
+
+<sub><sup>Note: Below formats are listed according to source code. The release archive may be outdated and might not yet support them.</sup></sub>  
+| File Type | Support | Tested On |
+|-----------|---------|-----------|
+| UVAR      | ✅       | Most Titles  |
+| RCOL      | ❌ <sub><sup>[temporarily disabled]</sup></sub>       | RE4       |
+| SCN       | ✅       | Most titles       |
+| User       | ✅       |Most titles       |
+| PFB       | ✅       | Most titles      |
+| MSG       | ✅       | RE4      |
+| MESH (3D Viewing)       | ✅ <sub><sup>[MHWilds NOT SUPPORTED]</sup></sub>       | RE4, RE2      |
+| PAK       | ✅       | Most titles      |
+| CFIL       | ✅       | Most titles      |
+| MOTBANK       | ✅       | Most titles      |
+| MCAMBANK       | ✅       | Most titles      |
+| TEX/DDS       | ✅ <sub><sup>[Viewing/Conversion]</sup></sub>      | Most titles      |
+| MDF       | ✅       |    Most titles   |
+| BNK/PCK       | ✅       |    Most titles   |
+| WEL       | ✅       |    All titles (except RE7 non-rt)   |
+| WCC       | ✅       |    Most titles |
+| UVS       | ✅       |    Most titles   |
+| CDEF       | Coming Soon       |       |
+| EFX       | Coming Soon       |       |
+  
+</div>
+<br>
+<br>
+
+- **PAK File Extraction and Creation**  
+  - REasy currently has the fastest PAK extraction system.
+  - Support for single entry extraction.
+  - Regex search in the file list is supported. 
+ 
+- **3D Mesh Inspecting**
+  
+- **RSZ Extended File Viewing and Editing:**  
+  - User, PFB and SCN files are supported with advanced editing.
+  - Template Manager to export your favorite GameObjects and import them in different files (Exported GameObjects can be found in the "templates" directory in plaintext (JSON)).
+  - Clipboard system allowing to copy paste array elements, components and GameObjects across different files (JSON serialized).
+  - Community Templates browser where you can download templates from other people, rate them and upload your own for different games (accessible in Template Manager).
+  - Up-to-date improved RSZ dumps for all games.
+  - Obsolete RSZ file detector (available in >Tools)
+  - Support for all versions of RSZ files dating from RE7.
+  - And much more..
+
+- **Headless RSZ CLI and Agent-Oriented Workflows:**
+  - `tools/rsz_user_cli.py` exposes REasy's RSZ parser/build pipeline without the GUI.
+  - Supports summary, dump, field inspection, scalar patching, object-array clone/new/delete workflows, and rebuild.
+  - Includes enum-aware field helpers for `.user/.pfb/.scn` files, so item / weapon / status fields can be resolved by logical type instead of raw integers.
+  - Includes natural-language query resolution for enum-backed fields through repo enum JSON, multilingual `Assets/*LOOKUP*.json` tables, and lightweight alias patches.
+  - A repo-local skill is included under `skills/reasy-rsz-user/` for agent use.
+   
+- **RSZ Diff Viewer:**  
+  - Allows comparing of RSZ files. Currently, only SCN files are supported. 
+
+- **Search Functionality:**  
+  Search all files across directories for:
+  - Specific text (UTF-16LE encoded)
+  - 32-bit numbers (with hexadecimal display)
+  - GUIDs (with conversion from standard format)
+  - Specific RSZ field values
+
+- **Project Manager:**
+ 
+  Ability to create mods and export them as .PAK or Fluffy Manager .ZIP archive (File > Create Project).
+  
+-  **Backup System for Files**
+
+-  **Dark Mode**  
+
+
+
+## Guides:
+
+- **Wiki:**  
+  Accessible [here](https://github.com/seifhassine/REasy-Wiki/blob/main/README.md). Work in progress.
+  
+- **Adding New Flags to RE4R:**  
+  I tested adding 22000 new flags (file size went from 2mb to ~16mb), and tried some of them randomly. Game was stable. At 50k added flags, it crashes when a gamesave is triggered. To determine the exact threshold, your testing and feedback are needed. But 20k should be more than enough. (I wrote a guide [here](https://www.nexusmods.com/residentevil42023/articles/346))
+
+- **RE8:**
+  [Modding Weapons and Items with REasy Editor](https://www.nexusmods.com/residentevilvillage/articles/45) by [matalayudasleazy](https://next.nexusmods.com/profile/matalayudasleazy?gameId=3669)
+
+## Correctness
+
+- All RSZ (.user, .pfb, .scn) files from most games are tested before release:
+ 
+    [![Build and Package REasy](https://github.com/seifhassine/REasy/actions/workflows/build.yml/badge.svg)](https://github.com/seifhassine/REasy/actions/workflows/build.yml)
+
+
+## RSZ Dumps:
+
+- Under [/resources/data/dumps](https://github.com/seifhassine/REasy/tree/master/resources/data/dumps) you will find a list of updated RSZ templates for all games. 
+
+## Headless CLI Quick Start
+
+The GUI remains the primary editor, but REasy also ships a headless RSZ CLI for scripted inspection and mutation:
+
+```bash
+python tools/rsz_user_cli.py summary path/to/file.user.2 --game re4
+python tools/rsz_user_cli.py find-instances path/to/file.user.2 --game re4 --type-name chainsaw.InGameShopRewardSingleSetting
+python tools/rsz_user_cli.py field-enum path/to/file.user.2 --game re4 --instance 51 --field _Settings[0]._RewardItemId
+python tools/rsz_user_cli.py resolve-field-query path/to/file.user.2 --game re4 --instance 51 --field _Settings[0]._RewardItemId --query "绿色草药"
+python tools/rsz_user_cli.py set-field-by-query path/to/file.user.2 --game re4 --instance 51 --field _Settings[0]._RewardItemId --query "green heart" --output edited.user.2
+```
+
+For agent-facing usage, see:
+
+- `skills/reasy-rsz-user/SKILL.md`
+- `skills/reasy-rsz-user/references/mutation_workflows.md`
+- `skills/reasy-rsz-user/references/enum_workflows.md`
+
+## Installation
+
+- Run build.bat
+
+- Python dependencies are listed in requirements.txt
+
+- Microsoft Visual C++ 14.0 or greater is required. Get it with "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
+
+- Python 3.12+ is required.
+
+- If build.bat complains about not having 3.12+, then run python --version to check which version is being used by default.
+
+- If you want to run REasy.py, make sure you either use the build batch script or `python setup.py build_ext --inplace
+` beforehand.
+
+If you want to run REasy on Linux and encounter the error "Aborted" on launch, try installing libxcb-cursor0 using apt-get. 
+
+## Credits:
+
+@alphazolam for the 010 RE templates.
+
+@TrikzMe for RE's MurMurHash3 
+
+@praydog, for making the RSZ JSON dumps and REF. 
+
+@don on Discord for helping out with .exe debugging related stuff.
+
+@shadowcookie for consulting with misc. stuff as well as many updated file format structures. 
+
+@Ekey - PAK file decryption algorithms
+
+## Support REasy:
+
+If you appreciate my work and would like to support the development of the tool, you can support me through this [link](https://linktr.ee/seifhassine)
+
+## License, Contributions:
+
+REasy is under MIT license.
+You are wlecome to contribute to the project. I am currently active and will review PRs.
+
+## Third-Party Components
+
+This project uses **[PySide6](https://pypi.org/project/PySide6/)** (Qt for Python), licensed under **LGPL version 3**.
+For more information, see:  
+- [Qt Licensing Information](https://www.qt.io/licensing/)  
+- [LGPL v3 License Text](https://www.gnu.org/licenses/lgpl-3.0.html)
+  
+## Sponsors
+<table>
+ <tbody>
+  <tr>
+   <td align="center"><img alt="[SignPath]" src="https://avatars.githubusercontent.com/u/34448643" height="30"/></td>
+   <td>Free code signing on Windows provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a></td>
+  </tr>
+ </tbody>
+</table>

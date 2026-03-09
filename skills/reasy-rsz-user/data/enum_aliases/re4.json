@@ -1,0 +1,77 @@
+{
+  "chainsaw.ItemID": [
+    {
+      "value": 114400000,
+      "aliases": [
+        "绿色草药",
+        "绿草",
+        "回血草",
+        "green heart",
+        "green healing herb"
+      ]
+    },
+    {
+      "value": 114401600,
+      "aliases": [
+        "红色草药",
+        "红草",
+        "red healing herb"
+      ]
+    },
+    {
+      "value": 114403200,
+      "aliases": [
+        "黄色草药",
+        "黄草",
+        "yellow healing herb"
+      ]
+    },
+    {
+      "value": 112800000,
+      "aliases": [
+        "手枪子弹",
+        "手枪弹药",
+        "pistol ammo"
+      ]
+    },
+    {
+      "value": 112801600,
+      "aliases": [
+        "马格南子弹",
+        "magnum ammo"
+      ]
+    },
+    {
+      "value": 112803200,
+      "aliases": [
+        "霰弹枪子弹",
+        "喷子子弹",
+        "shotgun ammo"
+      ]
+    },
+    {
+      "value": 112804800,
+      "aliases": [
+        "步枪子弹",
+        "狙击枪子弹",
+        "rifle rounds"
+      ]
+    },
+    {
+      "value": 112806400,
+      "aliases": [
+        "冲锋枪子弹",
+        "smg ammo",
+        "submachine gun ammo"
+      ]
+    },
+    {
+      "value": 112808000,
+      "aliases": [
+        "弩箭",
+        "十字弓箭",
+        "crossbow bolts"
+      ]
+    }
+  ]
+}
